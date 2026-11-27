@@ -105,6 +105,11 @@ jobs:
           # A release before the --id option writes the id `openbot`, which this store can not use.
           grep -qx "id: $APP_ID" "$GITHUB_WORKSPACE/$APP_ID/umbrel-app.yml"
           grep -q "APP_HOST: ${APP_ID}_server_1" "$GITHUB_WORKSPACE/$APP_ID/docker-compose.yml"
+          # Fork patch: the AppArmor profile docker-default refuses user namespaces, which the Electron
+          # sandbox needs. The host loads the profile `openbot` (/etc/apparmor.d/openbot).
+          compose="$GITHUB_WORKSPACE/$APP_ID/docker-compose.yml"
+          grep -q "apparmor=openbot" "$compose" || sed -i '/no-new-privileges:true/a\      - apparmor=openbot' "$compose"
+          grep -q "^      - apparmor=openbot$" "$compose"
           echo "made=true" >> "$GITHUB_OUTPUT"
 
       - name: Keep the app folder
