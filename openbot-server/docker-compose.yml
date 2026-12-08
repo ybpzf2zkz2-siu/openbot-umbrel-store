@@ -7,7 +7,7 @@ services:
       APP_PORT: 8080
 
   server:
-    image: ghcr.io/nightly-labs/openbot:0.85.0@sha256:d7919c6d5ad3d534048fc5693368f5bdbd1990720202b7d141f5c55baea13aec
+    image: ghcr.io/nightly-labs/openbot:0.86.0@sha256:bc415cc840f96159a01a6781976d231fb5c7459b54fa771b3187df63ecdfbec2
     restart: unless-stopped
     stop_grace_period: 1m
     shm_size: "1gb"
