@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: OpenBot
-version: "0.89.0"
+version: "0.90.0"
 tagline: A server for your AI agents
 icon: https://openbot.run/icon-512x512.png
 description: >-
@@ -34,8 +34,8 @@ releaseNotes: ""
 developer: Synthetify Labs
 website: https://openbot.run
 dependencies: []
-repo: https://github.com/nightly-labs/openbot
-support: https://github.com/nightly-labs/openbot/issues
+repo: https://github.com/openbot-hub/openbot
+support: https://github.com/openbot-hub/openbot/issues
 
 port: 4180
 gallery: []
