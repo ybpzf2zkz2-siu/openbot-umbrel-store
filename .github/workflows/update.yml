@@ -110,6 +110,14 @@ jobs:
           compose="$GITHUB_WORKSPACE/$APP_ID/docker-compose.yml"
           grep -q "apparmor=openbot" "$compose" || sed -i '/no-new-privileges:true/a\      - apparmor=openbot' "$compose"
           grep -q "^      - apparmor=openbot$" "$compose"
+          # Fork patch: ship the profile and make pre-start load it at every start of the app.
+          hooks="$GITHUB_WORKSPACE/$APP_ID/hooks"
+          mkdir -p "$hooks"
+          cp "$GITHUB_WORKSPACE/patches/openbot.apparmor" "$hooks/openbot.apparmor"
+          grep -q "openbot.apparmor" "$hooks/pre-start" || cat "$GITHUB_WORKSPACE/patches/pre-start-apparmor.sh" >> "$hooks/pre-start"
+          chmod +x "$hooks/pre-start"
+          grep -q "openbot.apparmor" "$hooks/pre-start"
+          test -s "$hooks/openbot.apparmor"
           echo "made=true" >> "$GITHUB_OUTPUT"
 
       - name: Keep the app folder
