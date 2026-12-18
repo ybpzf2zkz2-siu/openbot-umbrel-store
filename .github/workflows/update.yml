@@ -118,6 +118,12 @@ jobs:
           chmod +x "$hooks/pre-start"
           grep -q "openbot.apparmor" "$hooks/pre-start"
           test -s "$hooks/openbot.apparmor"
+          # Fork patch: resource limits sized for a 4-core, 6 GB host shared with other apps.
+          # A runaway agent is stopped by Docker instead of freezing the whole Umbrel.
+          # memswap_limit equal to mem_limit forbids swap, so no swap thrashing.
+          grep -q "^    mem_limit:" "$compose" || sed -i '/^    shm_size:/a\    mem_limit: 2500m\n    memswap_limit: 2500m\n    cpus: "2.0"\n    pids_limit: 2048\n    oom_score_adj: 500' "$compose"
+          grep -q "^    mem_limit: 2500m$" "$compose"
+          grep -q "^    oom_score_adj: 500$" "$compose"
           echo "made=true" >> "$GITHUB_OUTPUT"
 
       - name: Keep the app folder
