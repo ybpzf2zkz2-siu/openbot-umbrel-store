@@ -7,7 +7,7 @@ services:
       APP_PORT: 8080
 
   server:
-    image: ghcr.io/openbot-hub/openbot:0.94.0@sha256:9ba387bc644e3d391724be5adbef812f14db34ed997bd517f3b4b17401b893c2
+    image: ghcr.io/openbot-hub/openbot:0.95.0@sha256:194095ea069453e17b8f936f4e5d0e2451e2241b5fbee92b7ff34a87a57a074a
     restart: unless-stopped
     stop_grace_period: 1m
     shm_size: "1gb"
